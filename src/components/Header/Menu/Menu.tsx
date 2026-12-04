@@ -7,7 +7,7 @@ import * as Icon from '@phosphor-icons/react/dist/ssr'
 
 const Menu = () => {
     const pathname = usePathname()     
-    const [fixedHeader, setFixedHeader] = useState(false)
+    const [fixedHeader] = useState(false)
     const [openMenuMobile, setOpenMenuMobile] = useState(false)
 
 
