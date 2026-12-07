@@ -1,13 +1,32 @@
 "use client";
 import { useInView } from "framer-motion";
-import React, { useRef } from "react";
+import React, { useRef, useState,useEffect } from "react";
 import ServiceItem from "./Item/ServiceItem";
-import { ServiceType } from "@/types/ServiceType";
+import type{ Service } from "@/types/Service";
+import { getServices } from "@/app/services/service";
 
-const Service = ({ data }: { data: ServiceType[] }) => {
+const Service = () => {
+  const [data, setData] = useState<Service[]>([]);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
+  const [error, setError] = useState("");
+   useEffect(() => {
+      const fetchSlider = async () => {
+        try {
+          const result = await getServices();
+          setData(result.data.data);
+        } catch (error) {
+          setError(
+            error instanceof Error ? error.message : "Something went wrong",
+          );
+        } finally {
+         // setLoading(false);
+        }
+      };
+  
+      fetchSlider();
+    }, []);
   return (
     <div>
       <section
@@ -24,8 +43,8 @@ const Service = ({ data }: { data: ServiceType[] }) => {
               transition: "all 0.7s cubic-bezier(0.17, 0.55, 0.55,1) 0.3s",
             }}
           >
-            {data.slice(0, 6).map((item, index) => (
-              <ServiceItem data={item} key={index} number={String(index)} />
+            {data.map((item, index) => (
+              <ServiceItem data={item} key={index} number={index} />
             ))}
           </div>
         </div>

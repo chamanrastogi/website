@@ -1,10 +1,34 @@
+'use client';
 import Partner from "@/components/Partner/Partner";
 import Breadcrumb from "@/components/Section/Breadcrumb";
-
+import React, { useState, useEffect } from "react";
+import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import type { Service } from "@/types/Service";
+import { getService } from "@/app/services/service";
 
 const ServiceDetails = () => {
+   const params = useParams<{ slug: string }>();
+  const [data, setData] = useState<Service>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const fetchService = async () => {
+      try {
+        const result = await getService(params.slug);
+       // console.log(result);
+        setData(result.data);
+      } catch (error) {
+        setError(
+          error instanceof Error ? error.message : "Something went wrong",
+        );
+      } finally {
+        // setLoading(false);
+      }
+    };
+
+    fetchService();
+  }, [params.slug]);
   return (
     <div className="overflow-x-hidden">
       <main className="content">
@@ -20,37 +44,18 @@ const ServiceDetails = () => {
             <div className="flex max-xl:flex-col gap-y-8">
               <div className="w-full xl:w-3/4">
                 <div className="w-full xl:pr-[80px]">
-                  <div className="heading3">Cryptocurrency Trading</div>
+                  <div className="heading3">{data?.service_name}</div>
                   <div className="bg-img mt-5 mb-5">
                     <Image
                       width={5000}
                       height={5000}
                       className="w-full h-full rounded-xl"
-                      src="/images/assessment.webp"
-                      alt=""
+                      src={data?.image_url ?? "/images/header.webp"}
+                      alt={data?.image ?? "Image"}
                     />
                   </div>
                   <div className="body2 text-secondary mt-4">
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been the industry&apos;s
-                    standard dummy text ever since the 1500s, when an unknown
-                    printer took a galley of type and scrambled it to make a
-                    type specimen book. It has survived not only five centuries,
-                    but also the leap into electronic typesetting, remaining
-                    essentially unchanged. It was popularised in the 1960s with
-                    the release of Letraset sheets containing Lorem Ipsum
-                    passages, and more recently with desktop publishing software
-                    like Aldus PageMaker including versions of Lorem Ipsum.
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been the industry&apos;s
-                    standard dummy text ever since the 1500s, when an unknown
-                    printer took a galley of type and scrambled it to make a
-                    type specimen book. It has survived not only five centuries,
-                    but also the leap into electronic typesetting, remaining
-                    essentially unchanged. It was popularised in the 1960s with
-                    the release of Letraset sheets containing Lorem Ipsum
-                    passages, and more recently with desktop publishing software
-                    like Aldus PageMaker including versions of Lorem Ipsum.
+                    {data?.service_desc}
                   </div>
                 </div>
               </div>
@@ -103,7 +108,12 @@ const ServiceDetails = () => {
 
                 <div className="ads-block rounded-lg md:mt-10 mt-6 relative">
                   <div className="bg-img">
-                    <Image width={5000} height={5000} src="/images/ads.webp" alt=""/>
+                    <Image
+                      width={5000}
+                      height={5000}
+                      src="/images/ads.webp"
+                      alt=""
+                    />
                   </div>
 
                   <div className="text flex flex-col justify-between absolute left-0 top-0 w-full h-full p-8">

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Menu from "@/components/Header/Menu/Menu";
 import TopNav from "@/components/Header/TopNav/TopNav";
 import Footer from "@/components/Footer/Footer";
+import { Suspense } from "react";
 import "@/styles/style.scss";
 
 const geistSans = localFont({
@@ -33,7 +34,9 @@ export default function RootLayout({
         <div className="overflow-x-hidden">
           <header id="header">
             <TopNav />
-            <Menu />
+            <Suspense fallback={<div className="h-20" />}>
+              <Menu />
+            </Suspense>
           </header>
 
           {children}

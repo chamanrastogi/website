@@ -38,6 +38,14 @@
             }
         }
 
+        .slider-item.slider-placeholder {
+            opacity: 1;
+
+            .bg-img {
+                position: absolute;
+            }
+        }
+
         .swiper-slide-active {
             .slider-item {
                 opacity: 1;
