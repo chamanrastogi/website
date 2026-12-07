@@ -1,4 +1,4 @@
-import { Slider,SliderResponse } from "@/types/Slider";
+import { SliderResponse } from "@/types/Slider";
 import { apiFetch } from "./api";
 
 

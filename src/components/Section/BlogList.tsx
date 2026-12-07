@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import * as Icon from "@phosphor-icons/react/dist/ssr";
-import { Blog } from "@/types/blog";
+import { Blog } from "@/types/Blog";
 
 interface BlogListProps {
   data: Blog[];

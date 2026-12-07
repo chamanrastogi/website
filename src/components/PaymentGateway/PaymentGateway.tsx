@@ -1,11 +1,34 @@
 "use client";
 import { useInView } from "framer-motion";
-import React, { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { getGetwayOne } from "@/app/services/getwayOneService";
+import { GatewayOne } from "@/types/GatewayOne";
 
 const PaymentGateway = () => {
   const ref = useRef(null);
+  const [data,setData] =useState<GatewayOne>();
+   const [error, setError] = useState("");
+
+  useEffect(() => {
+     const fetchGetwayOne = async () => {
+       try {
+         const result = await getGetwayOne();
+       //   console.log(result.data);
+         setData(result.data);
+       } catch (error) {
+         setError(
+           error instanceof Error ? error.message : "Something went wrong",
+         );
+       } finally {
+         // setLoading(false);
+       }
+     };
+ 
+     fetchGetwayOne();
+   }, []);
+
   const isInView = useInView(ref, { once: true });
 
   return (
@@ -13,11 +36,12 @@ const PaymentGateway = () => {
       <section className="payment-gateway-one style-first lg:mt-[100px] sm:mt-16 mt-10 bg-surface relative bg-slate-300">
         <div className="bg-img lg:absolute top-0 left-0 lg:w-1/2 w-full h-full flex-shrink-0">
           <Image
-            src="/images/gateway1.webp"
+            src={data?.image_url ?? "/images/gateway1.webp"}
             width={5000}
             height={5000}
             alt="img"
             className="w-full h-full object-cover"
+            unoptimized
           />
         </div>
 
@@ -45,16 +69,14 @@ const PaymentGateway = () => {
                 </div>
 
                 <div className="text-button text-secondary">
-                  Trusted by 5M+ People <br /> Around the globe
+                 {data?.phone}
                 </div>
               </div>
 
               <div className="text lg:mt-14 mt-5">
-                <h3 className="heading3">Payment Gateway Services</h3>
+                <h3 className="heading3">{data?.title}</h3>
                 <div className="body3 text-secondary lg:mt-6 mt-4">
-                  Get personalized financial advice to help reach your financial
-                  goals.Get personalized financial advice to help reach your
-                  financial goals.
+                 {data?.description}
                 </div>
               </div>
 

@@ -1,14 +1,35 @@
 "use client";
 import { useInView } from "framer-motion";
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import * as Icon from "@phosphor-icons/react/dist/ssr";
+import { GatewayTwo } from "@/types/GatewayTwo";
+import { getGetwayTwo } from "@/app/services/getwayTwoService";
 
 const PaymentGatewayTwo = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
+  const [data, setData] = useState<GatewayTwo>();
+  const [error, setError] = useState("");
 
+  useEffect(() => {
+    const fetchGetwayTwo = async () => {
+      try {
+        const result = await getGetwayTwo();
+       // console.log(result.data);
+        setData(result.data);
+      } catch (error) {
+        setError(
+          error instanceof Error ? error.message : "Something went wrong",
+        );
+      } finally {
+        // setLoading(false);
+      }
+    };
+
+    fetchGetwayTwo();
+  }, []);
   return (
     <div>
       <section
@@ -46,17 +67,18 @@ const PaymentGatewayTwo = () => {
               >
                 <div className="bg-img">
                   <Image
+                    src={data?.image_url ?? "/images/gateway2-bg.webp"}
                     width={5000}
                     height={5000}
-                    className="w-full"
-                    src="/images/gateway2-bg.webp"
-                    alt="image"
+                    alt="img"
+                    className="w-full h-full object-cover"
+                    unoptimized
                   />
                 </div>
                 <div className="feature-item py-4 px-6 rounded-2xl bg-white inline-flex items-center gap-4 box-shadow">
                   <i className="icon-list text-2xl p-4 rounded-2xl bg-red-400"></i>
                   <div className="text">
-                    <div className="heading7">2K+</div>
+                    <div className="heading7">{data?.project}</div>
                     <div className="heading7 text-secondary">Projects</div>
                   </div>
                 </div>
@@ -67,7 +89,7 @@ const PaymentGatewayTwo = () => {
                     className="text-yellow-600 text-3xl"
                   />
                   <div className="text">
-                    <div className="heading7">4.8</div>
+                    <div className="heading7">{data?.review}</div>
                     <div className="heading7 text-secondary">Satisfaction</div>
                   </div>
                 </div>
@@ -75,7 +97,7 @@ const PaymentGatewayTwo = () => {
                 <div className="feature-item py-4 px-6 rounded-2xl bg-white inline-flex items-center gap-4 box-shadow">
                   <i className="icon-user text-2xl p-4 rounded-2xl bg-red-600"></i>
                   <div className="text">
-                    <div className="heading7">6 Years</div>
+                    <div className="heading7">{data?.project}</div>
                     <div className="heading7 text-secondary">
                       Product Designer
                     </div>

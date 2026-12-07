@@ -1,10 +1,32 @@
 "use client";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { useEffect, useState } from "react";
 import "swiper/css/bundle";
+import type { Testimonial } from "@/types/Testimonial";
+import { getTestimonials } from "@/app/services/clientService";
 
 const Testimonial = () => {
-   const text = `Hello\nWorld`;
+  const [data, setData] = useState<Testimonial[]>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const fetchTestimonail = async () => {
+      try {
+        const result = await getTestimonials();
+       
+        setData(result.data);
+      } catch (error) {
+        setError(
+          error instanceof Error ? error.message : "Something went wrong",
+        );
+      } finally {
+        // setLoading(false);
+      }
+    };
+
+    fetchTestimonail();
+  }, []);
+
   return (
     <>
       <div className="testimonial-block bg-slate-100">
@@ -27,27 +49,18 @@ const Testimonial = () => {
                   delay: 4000,
                 }}
               >
-                <SwiperSlide className="lg:pb-24 pb-20">
-                  <div className="text-2xl font-medium text-center">
-                    {String.raw`"`}Get personalized financial advice to help
-                    reach your financial goals.Get personalized financial advice
-                    to help reach your financial goals. {String.raw`"`}
-                  </div>
-                  <div className="text-button text-center mt-5">
-                    Kazi Ariyan // CEO
-                  </div>
-                </SwiperSlide>
 
-                <SwiperSlide className="lg:pb-24 pb-20">
-                  <div className="text-2xl font-medium text-center">
-                    {String.raw`"`}Get personalized financial advice to help
-                    reach your financial goals.Get personalized financial advice
-                    to help reach your financial goals. {String.raw`"`}
-                  </div>
-                  <div className="text-button text-center mt-5">
-                    Khan - Manager {  text  }
-                  </div>
-                </SwiperSlide>
+                
+                {data?.map((item, index) => (
+                  <SwiperSlide key={index} className="lg:pb-24 pb-20">
+                    <div className="text-2xl font-medium text-center">
+                     {item.message}
+                    </div>
+                    <div className="text-button text-center mt-5">
+                     {item.name} {`//`}  {item.position}
+                     </div>
+                  </SwiperSlide>
+                ))}
               </Swiper>
             </div>
           </div>
